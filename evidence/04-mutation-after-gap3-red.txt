@@ -1,0 +1,85 @@
+﻿=== MUTATION 3 (After adding tests): Disable weeks range (2..12) validation ===
+
+> test
+> node --test
+
+✔ đặt được một lịch hợp lệ (190.3912ms)
+✔ giờ kết thúc không sau giờ bắt đầu thì bị từ chối (3.898ms)
+✔ đặt chồng giờ cùng phòng bị từ chối (10.8818ms)
+✔ hai lịch liền kề đều được nhận (17.8795ms)
+✔ chuỗi lặp trùng một tuần thì báo ngày trùng, chưa lưu gì (14.2114ms)
+✔ đặt lặp 3 tuần tạo đúng 3 buổi cách nhau 7 ngày (9.5404ms)
+✔ hủy lịch chỉ đổi trạng thái, không xóa dòng (21.4816ms)
+✔ hủy lịch không tồn tại trả 404 (2.7542ms)
+✔ hủy các buổi còn lại từ giữa chuỗi giữ nguyên buổi trước và hủy từ buổi chọn trở đi (233.8066ms)
+✔ hủy các buổi còn lại khi một buổi phía sau đã bị hủy lẻ trước đó không gây lỗi (33.5165ms)
+✔ trùng một phần và chọn skipConflicts=true thì chỉ lưu các tuần còn trống, không ghi đè lịch chặn (19.0518ms)
+✔ trùng toàn bộ các tuần thì báo lỗi 409, không cho skipConflicts và không tạo bản ghi nào (21.4934ms)
+✖ số tuần lặp nhỏ hơn 2 bị từ chối với 400 và không tạo lịch (8.6089ms)
+✖ số tuần lặp lớn hơn 12 bị từ chối với 400 và không tạo lịch (8.9219ms)
+✖ số tuần lặp không phải số nguyên bị từ chối với 400 và không tạo lịch (2.7327ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 12
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 471.109
+
+✖ failing tests:
+
+test at tests\weekly-booking-gaps.test.js:109:1
+✖ số tuần lặp nhỏ hơn 2 bị từ chối với 400 và không tạo lịch (8.6089ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  201 !== 400
+  
+      at TestContext.<anonymous> (file:///C:/Users/Lenovo/Downloads/homework-session-11-bank/ex04/app/tests/weekly-booking-gaps.test.js:116:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 201,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\weekly-booking-gaps.test.js:120:1
+✖ số tuần lặp lớn hơn 12 bị từ chối với 400 và không tạo lịch (8.9219ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  201 !== 400
+  
+      at TestContext.<anonymous> (file:///C:/Users/Lenovo/Downloads/homework-session-11-bank/ex04/app/tests/weekly-booking-gaps.test.js:127:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 201,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\weekly-booking-gaps.test.js:131:1
+✖ số tuần lặp không phải số nguyên bị từ chối với 400 và không tạo lịch (2.7327ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  409 !== 400
+  
+      at TestContext.<anonymous> (file:///C:/Users/Lenovo/Downloads/homework-session-11-bank/ex04/app/tests/weekly-booking-gaps.test.js:138:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 409,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+

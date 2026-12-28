@@ -1,0 +1,29 @@
+﻿=== GREEN AFTER ADDING NEW TESTS (no production code changed) ===
+
+> test
+> node --test
+
+✔ đặt được một lịch hợp lệ (256.9628ms)
+✔ giờ kết thúc không sau giờ bắt đầu thì bị từ chối (3.6719ms)
+✔ đặt chồng giờ cùng phòng bị từ chối (13.6725ms)
+✔ hai lịch liền kề đều được nhận (18.2506ms)
+✔ chuỗi lặp trùng một tuần thì báo ngày trùng, chưa lưu gì (15.4139ms)
+✔ đặt lặp 3 tuần tạo đúng 3 buổi cách nhau 7 ngày (8.9276ms)
+✔ hủy lịch chỉ đổi trạng thái, không xóa dòng (18.6734ms)
+✔ hủy lịch không tồn tại trả 404 (1.6968ms)
+✔ hủy các buổi còn lại từ giữa chuỗi giữ nguyên buổi trước và hủy từ buổi chọn trở đi (218.0691ms)
+✔ hủy các buổi còn lại khi một buổi phía sau đã bị hủy lẻ trước đó không gây lỗi (25.6226ms)
+✔ trùng một phần và chọn skipConflicts=true thì chỉ lưu các tuần còn trống, không ghi đè lịch chặn (16.1382ms)
+✔ trùng toàn bộ các tuần thì báo lỗi 409, không cho skipConflicts và không tạo bản ghi nào (22.1194ms)
+✔ số tuần lặp nhỏ hơn 2 bị từ chối với 400 và không tạo lịch (3.3867ms)
+✔ số tuần lặp lớn hơn 12 bị từ chối với 400 và không tạo lịch (4.0748ms)
+✔ số tuần lặp không phải số nguyên bị từ chối với 400 và không tạo lịch (3.5755ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 478.6879
+

@@ -1,0 +1,53 @@
+﻿=== MUTATION 1 (After adding tests): Disable scope='following' cancellation ===
+
+> test
+> node --test
+
+✔ đặt được một lịch hợp lệ (419.1858ms)
+✔ giờ kết thúc không sau giờ bắt đầu thì bị từ chối (4.527ms)
+✔ đặt chồng giờ cùng phòng bị từ chối (12.4559ms)
+✔ hai lịch liền kề đều được nhận (19.2419ms)
+✔ chuỗi lặp trùng một tuần thì báo ngày trùng, chưa lưu gì (17.748ms)
+✔ đặt lặp 3 tuần tạo đúng 3 buổi cách nhau 7 ngày (7.2756ms)
+✔ hủy lịch chỉ đổi trạng thái, không xóa dòng (18.1286ms)
+✔ hủy lịch không tồn tại trả 404 (2.9686ms)
+✖ hủy các buổi còn lại từ giữa chuỗi giữ nguyên buổi trước và hủy từ buổi chọn trở đi (381.4884ms)
+✔ hủy các buổi còn lại khi một buổi phía sau đã bị hủy lẻ trước đó không gây lỗi (34.8857ms)
+✔ trùng một phần và chọn skipConflicts=true thì chỉ lưu các tuần còn trống, không ghi đè lịch chặn (18.4945ms)
+✔ trùng toàn bộ các tuần thì báo lỗi 409, không cho skipConflicts và không tạo bản ghi nào (22.9171ms)
+✔ số tuần lặp nhỏ hơn 2 bị từ chối với 400 và không tạo lịch (4.0851ms)
+✔ số tuần lặp lớn hơn 12 bị từ chối với 400 và không tạo lịch (3.6736ms)
+✔ số tuần lặp không phải số nguyên bị từ chối với 400 và không tạo lịch (3.3051ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 14
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 648.0517
+
+✖ failing tests:
+
+test at tests\weekly-booking-gaps.test.js:11:1
+✖ hủy các buổi còn lại từ giữa chuỗi giữ nguyên buổi trước và hủy từ buổi chọn trở đi (381.4884ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      5,
+  -   6
+    ]
+  
+      at TestContext.<anonymous> (file:///C:/Users/Lenovo/Downloads/homework-session-11-bank/ex04/app/tests/weekly-booking-gaps.test.js:27:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 5 ],
+    expected: [ 5, 6 ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+

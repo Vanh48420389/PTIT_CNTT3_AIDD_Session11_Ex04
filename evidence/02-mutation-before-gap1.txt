@@ -1,0 +1,22 @@
+﻿=== MUTATION 1 (Before adding tests): Disable scope='following' cancellation ===
+
+> test
+> node --test
+
+✔ đặt được một lịch hợp lệ (196.7635ms)
+✔ giờ kết thúc không sau giờ bắt đầu thì bị từ chối (3.2819ms)
+✔ đặt chồng giờ cùng phòng bị từ chối (11.5748ms)
+✔ hai lịch liền kề đều được nhận (13.9129ms)
+✔ chuỗi lặp trùng một tuần thì báo ngày trùng, chưa lưu gì (12.6813ms)
+✔ đặt lặp 3 tuần tạo đúng 3 buổi cách nhau 7 ngày (8.0942ms)
+✔ hủy lịch chỉ đổi trạng thái, không xóa dòng (17.1663ms)
+✔ hủy lịch không tồn tại trả 404 (2.0862ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 400.6567
+

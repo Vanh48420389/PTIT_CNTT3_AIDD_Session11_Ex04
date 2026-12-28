@@ -1,0 +1,49 @@
+﻿=== MUTATION 2 (After adding tests): Ignore skipConflicts=true on partial conflict ===
+
+> test
+> node --test
+
+✔ đặt được một lịch hợp lệ (204.9779ms)
+✔ giờ kết thúc không sau giờ bắt đầu thì bị từ chối (3.7482ms)
+✔ đặt chồng giờ cùng phòng bị từ chối (13.2877ms)
+✔ hai lịch liền kề đều được nhận (17.2312ms)
+✔ chuỗi lặp trùng một tuần thì báo ngày trùng, chưa lưu gì (17.4247ms)
+✔ đặt lặp 3 tuần tạo đúng 3 buổi cách nhau 7 ngày (9.6253ms)
+✔ hủy lịch chỉ đổi trạng thái, không xóa dòng (18.8101ms)
+✔ hủy lịch không tồn tại trả 404 (2.8028ms)
+✔ hủy các buổi còn lại từ giữa chuỗi giữ nguyên buổi trước và hủy từ buổi chọn trở đi (238.0666ms)
+✔ hủy các buổi còn lại khi một buổi phía sau đã bị hủy lẻ trước đó không gây lỗi (35.089ms)
+✖ trùng một phần và chọn skipConflicts=true thì chỉ lưu các tuần còn trống, không ghi đè lịch chặn (9.933ms)
+✔ trùng toàn bộ các tuần thì báo lỗi 409, không cho skipConflicts và không tạo bản ghi nào (21.0683ms)
+✔ số tuần lặp nhỏ hơn 2 bị từ chối với 400 và không tạo lịch (2.9179ms)
+✔ số tuần lặp lớn hơn 12 bị từ chối với 400 và không tạo lịch (2.9187ms)
+✔ số tuần lặp không phải số nguyên bị từ chối với 400 và không tạo lịch (3.4211ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 14
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 462.0443
+
+✖ failing tests:
+
+test at tests\weekly-booking-gaps.test.js:67:1
+✖ trùng một phần và chọn skipConflicts=true thì chỉ lưu các tuần còn trống, không ghi đè lịch chặn (9.933ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  409 !== 201
+  
+      at TestContext.<anonymous> (file:///C:/Users/Lenovo/Downloads/homework-session-11-bank/ex04/app/tests/weekly-booking-gaps.test.js:77:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 409,
+    expected: 201,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
